@@ -7,6 +7,7 @@
 Ubah smartphone menjadi instrumen pemantauan getaran portabel.<br>
 Dikembangkan untuk teknik elektro, pengolahan sinyal, dan eksperimen akademik.
 
+![Versi](https://img.shields.io/badge/Versi-1.1.0-0F766E?style=flat-square)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square)
 ![Gradle](https://img.shields.io/badge/Gradle-8.9-02303A?style=flat-square&logo=gradle)
@@ -27,7 +28,7 @@ VibraCheck merupakan aplikasi Android untuk pemantauan awal getaran mesin menggu
 Dikembangkan sebagai proyek S1 Teknik Elektro pada mata kuliah **Pemrograman untuk Pemecahan Masalah**, VibraCheck mengintegrasikan akuisisi sensor mobile, pengolahan sinyal digital, dan statistika robust tanpa memerlukan perangkat keras tambahan untuk demonstrasi dasar.
 
 > [!NOTE]
-> Prototipe akademik. Laporan pengujian numerik mencatat 19 pemeriksaan berhasil. Kompilasi Android, instalasi, dan validasi pada mesin fisik belum dikonfirmasi secara independen. Aplikasi ini bukan instrumen diagnostik tersertifikasi.
+> Prototipe akademik. Laporan pengujian numerik mencatat 33 pemeriksaan berhasil (19 algoritma inti dan 14 analisis tambahan). Kompilasi Android, instalasi, dan validasi pada mesin fisik belum dikonfirmasi secara independen. Aplikasi ini bukan instrumen diagnostik tersertifikasi.
 
 ## Fitur
 
@@ -39,7 +40,10 @@ Dikembangkan sebagai proyek S1 Teknik Elektro pada mata kuliah **Pemrograman unt
 | **Pemantauan referensi** | Referensi masing-masing mesin menggunakan median dan MAD |
 | **Visualisasi** | Sinyal domain waktu dan spektrum frekuensi |
 | **Pengelolaan data** | Riwayat lokal dan ekspor CSV untuk analisis lanjutan |
-| **Simulasi** | Demonstrasi sinyal sintetis tanpa mesin fisik |
+| **Simulasi** | Empat skenario sintetis: standar, amplitudo meningkat, frekuensi berubah, dan diam |
+| **Analisis tambahan** | Kontribusi RMS kuadrat tiap sumbu, skor Z, perubahan RMS, dan daftar hingga lima puncak spektrum |
+| **Navigasi** | Empat halaman, pemilihan objek, progress perekaman, pembatalan, dan grafik per sumbu dengan zoom |
+| **Tren & riwayat** | Tren 20 pengukuran terbaru, detail ringkasan, dan ekspor riwayat CSV |
 | **Pengolahan luring** | Tidak memerlukan internet maupun izin lokasi |
 
 ## Unduh
@@ -55,13 +59,27 @@ Ekstrak ZIP artifact jika diperlukan, lalu buka APK pada perangkat Android. Izin
 
 ## Panduan Penggunaan
 
-1. Masukkan nama mesin dan kondisi operasi (misalnya `Kipas A - Kecepatan 1`).
+1. Pada Beranda atau Ukur, pilih **Ganti / tambah objek** dan masukkan nama mesin dan kondisi operasi (misalnya `Kipas A - Kecepatan 1`).
 2. Saat mesin dimatikan, tempatkan smartphone dengan aman pada permukaan diam, jauh dari bagian bergerak, panas, atau bertegangan.
-3. Rekam minimal lima pengukuran referensi normal (disarankan 15–30).
+3. Pilih **Rekam referensi normal** dan rekam minimal lima pengukuran referensi normal (disarankan 15–30).
 4. Ukur getaran selama sekitar 10 detik dengan kecepatan, beban, orientasi, dan pemasangan yang konsisten.
-5. Tinjau RMS, spektrum FFT, dan perbandingan referensi. Ekspor CSV jika diperlukan.
+5. Buka **Analisis** untuk meninjau RMS, kontribusi tiap sumbu, spektrum FFT, kualitas akuisisi dan perbandingan referensi. Ekspor CSV jika diperlukan.
+6. Buka **Riwayat** untuk melihat tren RMS dan ringkasan pengukuran per objek.
 
-Mode simulasi sinyal sintetis tersedia untuk pengujian tanpa mesin. Rekaman simulasi tidak disimpan dalam riwayat atau referensi pengukuran. CSV berisi data hasil resampling dan pengurangan rata-rata, bukan sampel sensor mentah.
+Pada halaman **Ukur**, mode simulasi sinyal sintetis tersedia untuk pengujian tanpa mesin. Rekaman simulasi tidak disimpan dalam riwayat atau referensi pengukuran. CSV sinyal berisi data hasil resampling dan pengurangan rata-rata, bukan sampel sensor mentah. Sinyal lengkap hanya tersedia untuk hasil terakhir dalam sesi; riwayat menyimpan ringkasan, bukan sinyal lengkap. Referensi dan riwayat lama tetap dapat dibaca apabila Android menerima pembaruan tanpa uninstall.
+
+## Antarmuka
+
+VibraCheck 1.1 menggunakan desain native Android yang terinspirasi Material Design: navigasi bawah, kartu berhierarki, warna teal, dan ikon vektor. Tidak ada dependensi UI pihak ketiga.
+
+| Halaman | Fungsi |
+| :--- | :--- |
+| Beranda | Objek aktif, kesiapan referensi, ringkasan pengukuran terakhir |
+| Ukur | Status sensor, timer, jumlah sampel, pembatalan, simulasi |
+| Analisis | Metrik, grafik per sumbu, puncak spektrum, kualitas data, ekspor CSV |
+| Riwayat | Tren RMS, ringkasan rekaman, ekspor riwayat |
+
+Lihat [catatan perubahan](CHANGELOG.md) untuk detail versi.
 
 ## Cara Kerja
 
@@ -95,6 +113,10 @@ $$Z=\frac{a_{RMS}-m}{\max(1.4826\,MAD,\;0.05m,\;0.01\;\mathrm{m/s^2})}$$
 | Z ≥ 6 | Perubahan besar |
 
 Klasifikasi memerlukan minimal lima rekaman referensi. Klasifikasi tidak diberikan jika median referensi kurang dari 0,02 m/s² atau laju sampling berbeda lebih dari 10% terhadap salah satu rekaman referensi. Ambang dan batas minimum penyebut merupakan keputusan desain proyek, bukan batas kerusakan industri yang tervalidasi.
+
+### Analisis tambahan (v1.1)
+
+Kontribusi sumbu dihitung sebagai $100\,(RMS_j/RMS_{resultan})^2$. Ini merupakan proporsi kuadrat percepatan, bukan energi mekanik fisik atau identifikasi kerusakan. Daftar puncak menampilkan maksimum lokal pada bin FFT dalam rentang analisis, minimal 0,005 m/s² dan 5% dari puncak lokal terbesar, dengan jarak minimum dua resolusi nominal. Ambang ini hanya untuk tampilan; tidak mengubah algoritma frekuensi dominan maupun klasifikasi.
 
 ## Kompilasi dari Kode Sumber
 
@@ -146,7 +168,7 @@ bash tests/run.sh
 | RMS resultan | 0.608276 m/s² | 0.608276 m/s² |
 | RMS sumbu Z setelah penghilangan DC | 0.070711 m/s² | 0.070711 m/s² |
 
-Lihat [laporan pengujian numerik](tests/results.txt) untuk seluruh 19 pemeriksaan. Pengujian ini memvalidasi komputasi, bukan akurasi sensor atau performa deteksi kerusakan.
+Lihat [laporan pengujian numerik](tests/results.txt) untuk seluruh 33 pemeriksaan. Pengujian ini memvalidasi komputasi, bukan akurasi sensor atau performa deteksi kerusakan.
 
 ## Struktur Repositori
 
@@ -156,11 +178,13 @@ VibraCheck/
 ├── app/                 # Aplikasi Android
 │   └── src/main/java/id/vibracheck/app/
 │       ├── MainActivity.java
-│       └── Signal.java
+│       ├── Signal.java
+│       └── Insights.java
 ├── docs/                # Dokumentasi algoritma dan deployment
 ├── tests/               # Pengujian DSP independen
 ├── build.gradle
 ├── settings.gradle
+├── CHANGELOG.md
 └── README.md
 ```
 
