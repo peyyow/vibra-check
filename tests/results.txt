@@ -1,0 +1,20 @@
+PASS sample rate Hz            actual=200.000000 expected=200.000000
+PASS dominant Hz               actual=25.000000 expected=25.000000
+PASS vector RMS                actual=0.608276 expected=0.608276
+PASS X RMS                     actual=0.565685 expected=0.565685
+PASS Z RMS removes gravity     actual=0.070711 expected=0.070711
+PASS nominal resolution Hz     actual=0.100000 expected=0.100000
+PASS upper analysis band Hz    actual=80.000000 expected=80.000000
+PASS stationary RMS            actual=0.000000 expected=0.000000
+PASS stationary no peak
+PASS jittered dominant Hz      actual=25.000035 expected=25.000000
+PASS jittered RMS              actual=0.603525 expected=0.608276
+PASS reject missing samples
+PASS reject clipping
+PASS baseline median           actual=0.500000 expected=0.500000
+PASS scaled MAD                actual=0.014826 expected=0.014826
+PASS baseline normal
+PASS baseline changed
+PASS baseline large change
+PASS baseline too low
+TOTAL 19 checks passed.
