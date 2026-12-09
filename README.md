@@ -2,106 +2,105 @@
 
 # VibraCheck
 
-**Portable machine vibration analysis for Android**
+**Analisis getaran mesin portabel berbasis Android**
 
-Transform your smartphone into a portable vibration monitoring tool.<br>
-Built for electrical engineering, signal processing, and academic experimentation.
+Ubah smartphone menjadi instrumen pemantauan getaran portabel.<br>
+Dikembangkan untuk teknik elektro, pengolahan sinyal, dan eksperimen akademik.
 
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-17-ED8B00?style=flat-square)
 ![Gradle](https://img.shields.io/badge/Gradle-8.9-02303A?style=flat-square&logo=gradle)
 ![DSP](https://img.shields.io/badge/DSP-FFT%20%2F%20RMS-0F766E?style=flat-square)
-![Offline](https://img.shields.io/badge/Mode-Offline-64748B?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Academic%20Preview-D97706?style=flat-square)
+![Mode](https://img.shields.io/badge/Mode-Luring-64748B?style=flat-square)
+![Status](https://img.shields.io/badge/Status-Prototipe%20Akademik-D97706?style=flat-square)
 
-[Download](#download) · [Features](#features) · [Quick Start](#quick-start) · [Build](#build-from-source) · [Documentation](#documentation)
+[Unduh](#unduh) · [Fitur](#fitur) · [Panduan Penggunaan](#panduan-penggunaan) · [Kompilasi](#kompilasi-dari-kode-sumber) · [Dokumentasi](#dokumentasi)
 
 </div>
 
 ---
 
-## Overview
+## Gambaran Umum
 
-VibraCheck is an Android application for preliminary machine vibration monitoring using a smartphone's built-in three-axis accelerometer. It processes vibration signals locally, visualizes their frequency content, and identifies increases in vibration relative to a machine-specific baseline.
+VibraCheck merupakan aplikasi Android untuk pemantauan awal getaran mesin menggunakan akselerometer tiga sumbu bawaan smartphone. Aplikasi mengolah sinyal getaran secara lokal, memvisualisasikan kandungan frekuensinya, dan mengidentifikasi peningkatan getaran terhadap kondisi referensi masing-masing mesin.
 
-Developed as an undergraduate Electrical Engineering project for **Pemrograman untuk Pemecahan Masalah**, VibraCheck combines mobile sensing, digital signal processing, and robust statistics without requiring external hardware for basic demonstrations.
+Dikembangkan sebagai proyek S1 Teknik Elektro pada mata kuliah **Pemrograman untuk Pemecahan Masalah**, VibraCheck mengintegrasikan akuisisi sensor mobile, pengolahan sinyal digital, dan statistika robust tanpa memerlukan perangkat keras tambahan untuk demonstrasi dasar.
 
 > [!NOTE]
-> Academic prototype. The supplied numerical test report records 19 successful checks. Android build, installation, and physical-machine validation have not been independently confirmed. This is not a certified diagnostic instrument.
+> Prototipe akademik. Laporan pengujian numerik mencatat 19 pemeriksaan berhasil. Kompilasi Android, instalasi, dan validasi pada mesin fisik belum dikonfirmasi secara independen. Aplikasi ini bukan instrumen diagnostik tersertifikasi.
 
-## Features
+## Fitur
 
-| Capability | Description |
+| Kemampuan | Deskripsi |
 | :--- | :--- |
-| **Sensor acquisition** | Three-axis acceleration, timestamps, actual sampling rate and data-quality checks |
-| **Time-domain analysis** | Resultant and per-axis RMS, peak acceleration and crest factor |
-| **Frequency-domain analysis** | Hann window, FFT spectrum and dominant frequency |
-| **Baseline monitoring** | Machine-specific reference using median and MAD |
-| **Visualization** | Time-domain signals and frequency spectrum |
-| **Data management** | Local history and CSV export for further analysis |
-| **Simulation** | Synthetic signal demonstration without a physical machine |
-| **Offline processing** | No internet or location permission required |
+| **Akuisisi sensor** | Percepatan tiga sumbu, timestamp, laju sampling aktual, dan pemeriksaan kualitas data |
+| **Analisis domain waktu** | RMS resultan dan tiap sumbu, percepatan puncak, serta crest factor |
+| **Analisis domain frekuensi** | Jendela Hann, spektrum FFT, dan frekuensi dominan |
+| **Pemantauan referensi** | Referensi masing-masing mesin menggunakan median dan MAD |
+| **Visualisasi** | Sinyal domain waktu dan spektrum frekuensi |
+| **Pengelolaan data** | Riwayat lokal dan ekspor CSV untuk analisis lanjutan |
+| **Simulasi** | Demonstrasi sinyal sintetis tanpa mesin fisik |
+| **Pengolahan luring** | Tidak memerlukan internet maupun izin lokasi |
 
-## Download
+## Unduh
 
-**Requirements:** Android 7.0 (API 24) or later, with an accelerometer.
+**Persyaratan:** Android 7.0 (API 24) atau lebih baru, dengan sensor akselerometer.
 
-Open **Releases** in the repository sidebar and download `VibraCheck.apk` from the assets of an available pre-release. If no release has been published, obtain the APK from **Actions → Build VibraCheck APK → successful run → Artifacts → VibraCheck-APK** (sign-in and repository access required).
+Buka **Releases** pada repositori dan unduh `VibraCheck.apk` dari aset prarilis yang tersedia. Jika belum ada rilis, APK dapat diperoleh melalui **Actions → Build VibraCheck APK → workflow berhasil → Artifacts → VibraCheck-APK** (memerlukan login dan akses repositori).
 
-Extract the artifact ZIP if necessary and open the APK on your Android device. Allow installation from the selected source if prompted, and disable that permission afterward.
+Ekstrak ZIP artifact jika diperlukan, lalu buka APK pada perangkat Android. Izinkan instalasi dari sumber tersebut jika diminta dan nonaktifkan kembali izin setelah instalasi.
 
 > [!IMPORTANT]
-> Distributed builds use debug signing for academic testing. Updates from different CI builds may require uninstalling the previous version. Export important measurement data first.
+> APK menggunakan tanda tangan debug untuk pengujian akademik. Pembaruan dari build CI yang berbeda mungkin mengharuskan penghapusan versi sebelumnya. Ekspor data pengukuran penting terlebih dahulu.
 
-## Quick Start
+## Panduan Penggunaan
 
-1. Enter a machine name and operating condition (e.g. `Fan A - Speed 1`).
-2. With the machine switched off, secure the phone on a safe stationary surface away from moving, hot or energized parts.
-3. Record at least five normal baseline measurements (15–30 recommended).
-4. Measure vibration for approximately 10 seconds under consistent speed, load, orientation and mounting conditions.
-5. Review RMS, FFT spectrum and baseline comparison. Export CSV if needed.
+1. Masukkan nama mesin dan kondisi operasi (misalnya `Kipas A - Kecepatan 1`).
+2. Saat mesin dimatikan, tempatkan smartphone dengan aman pada permukaan diam, jauh dari bagian bergerak, panas, atau bertegangan.
+3. Rekam minimal lima pengukuran referensi normal (disarankan 15–30).
+4. Ukur getaran selama sekitar 10 detik dengan kecepatan, beban, orientasi, dan pemasangan yang konsisten.
+5. Tinjau RMS, spektrum FFT, dan perbandingan referensi. Ekspor CSV jika diperlukan.
 
-The synthetic simulation mode is available for testing without a machine. Simulated records are not stored in the measurement history or baseline. Exported CSV contains resampled, mean-removed data rather than raw sensor samples.
+Mode simulasi sinyal sintetis tersedia untuk pengujian tanpa mesin. Rekaman simulasi tidak disimpan dalam riwayat atau referensi pengukuran. CSV berisi data hasil resampling dan pengurangan rata-rata, bukan sampel sensor mentah.
 
-## How It Works
-
+## Cara Kerja
 
 ```mermaid
 flowchart TD
-    A[Accelerometer X Y Z and timestamps] --> B[Data quality checks]
-    B --> C[Linear resampling and mean removal]
-    C --> D[RMS, peak, crest factor]
-    C --> E[Hann window and FFT]
-    D --> F[Reference median and MAD]
-    E --> G[Combined spectrum and dominant frequency]
-    F --> H[Results and history]
+    A[Akselerometer X Y Z dan timestamp] --> B[Pemeriksaan kualitas data]
+    B --> C[Resampling linear dan pengurangan rata-rata]
+    C --> D[RMS, puncak, crest factor]
+    C --> E[Jendela Hann dan FFT]
+    D --> F[Median dan MAD referensi]
+    E --> G[Spektrum gabungan dan frekuensi dominan]
+    F --> H[Hasil dan riwayat]
     G --> H
-    H --> I[CSV export]
+    H --> I[Ekspor CSV]
 ```
 
-RMS acceleration is calculated after subtracting the mean of each axis:
+RMS percepatan dihitung setelah mengurangi rata-rata setiap sumbu:
 
 $$a_{RMS}=\sqrt{\frac{1}{N}\sum_{n=0}^{N-1}(a_x'[n]^2+a_y'[n]^2+a_z'[n]^2)}$$
 
-A one-sided Hann-windowed FFT is calculated for each axis and combined using the Euclidean norm. Dominant frequency is searched from 2 Hz to 0.4 times the actual sampling rate.
+FFT satu sisi dengan jendela Hann dihitung untuk setiap sumbu dan digabungkan menggunakan norma Euclidean. Frekuensi dominan dicari pada rentang 2 Hz hingga 0,4 kali laju sampling aktual.
 
-Vibration increase is scored using the reference median $m$ and MAD:
+Peningkatan getaran dinilai menggunakan median referensi $m$ dan Median Absolute Deviation (MAD):
 
 $$Z=\frac{a_{RMS}-m}{\max(1.4826\,MAD,\;0.05m,\;0.01\;\mathrm{m/s^2})}$$
 
-| Score | Classification |
+| Skor | Klasifikasi |
 | --- | --- |
-| Z < 3 | Within reference range |
-| 3 ≤ Z < 6 | Change detected |
-| Z ≥ 6 | Large change |
+| Z < 3 | Dalam rentang referensi |
+| 3 ≤ Z < 6 | Perubahan terdeteksi |
+| Z ≥ 6 | Perubahan besar |
 
-Classification requires at least five baseline records. It is withheld when baseline median is below 0.02 m/s² or the sampling rate differs by more than 10% from any reference. Thresholds and denominator floors are project-specific design choices, not validated industrial fault limits.
+Klasifikasi memerlukan minimal lima rekaman referensi. Klasifikasi tidak diberikan jika median referensi kurang dari 0,02 m/s² atau laju sampling berbeda lebih dari 10% terhadap salah satu rekaman referensi. Ambang dan batas minimum penyebut merupakan keputusan desain proyek, bukan batas kerusakan industri yang tervalidasi.
 
-## Build from Source
+## Kompilasi dari Kode Sumber
 
-### Prerequisites
+### Prasyarat
 
-| Tool | Version |
+| Perangkat lunak | Versi |
 | :--- | :--- |
 | JDK | 17 |
 | Gradle | 8.9 |
@@ -109,83 +108,82 @@ Classification requires at least five baseline records. It is withheld when base
 | Android SDK | 35 |
 | Build Tools | 35.0.0 |
 
-Clone or download this repository, then run from its root directory:
+Kloning atau unduh repositori ini, kemudian jalankan perintah berikut dari direktori utama:
 
 ```bash
 gradle :app:assembleDebug
 ```
 
-Output: `app/build/outputs/apk/debug/app-debug.apk`. A Gradle wrapper is not included; use an installed Gradle distribution or Android Studio.
+Keluaran: `app/build/outputs/apk/debug/app-debug.apk`. Gradle Wrapper tidak disertakan; gunakan Gradle yang telah terinstal atau Android Studio.
 
 ### GitHub Actions
 
-The [build workflow](.github/workflows/build.yml) supports pushes to `main` or `master`, manual runs and version tags (`v*`). It runs DSP tests, builds the debug APK, verifies its signature, generates SHA-256 checksums and uploads the artifact. Version tags additionally publish a pre-release after a successful build.
+[Workflow kompilasi](.github/workflows/build.yml) mendukung push ke `main` atau `master`, eksekusi manual, dan tag versi (`v*`). Workflow menjalankan pengujian DSP, mengompilasi APK debug, memverifikasi tanda tangan, menghasilkan checksum SHA-256, dan mengunggah artifact. Tag versi juga memicu publikasi prarilis setelah kompilasi berhasil.
 
 ```mermaid
 flowchart LR
-    A[Push or manual run] --> B[DSP tests]
-    B --> C[Build APK]
-    C --> D[Verify signature and checksum]
+    A[Push atau eksekusi manual] --> B[Pengujian DSP]
+    B --> C[Kompilasi APK]
+    C --> D[Verifikasi tanda tangan dan checksum]
     D --> E[Artifact]
-    E -->|Version tag| F[Pre-release]
+    E -->|Tag versi| F[Prarilis]
 ```
 
-See the [deployment guide](docs/DEPLOYMENT.md) for configuration and troubleshooting.
+Lihat [panduan deployment](docs/DEPLOYMENT.md) untuk konfigurasi dan pemecahan masalah.
 
-## Testing
+## Pengujian
 
-Run the platform-independent DSP tests using JDK 17 and Bash:
+Jalankan pengujian DSP independen menggunakan JDK 17 dan Bash:
 
 ```bash
 bash tests/run.sh
 ```
 
-| Synthetic test | Expected | Recorded result |
+| Pengujian sintetis | Nilai teoritis | Hasil tercatat |
 | :--- | ---: | ---: |
-| Sampling rate | 200 Hz | 200 Hz |
-| Dominant frequency | 25 Hz | 25 Hz |
-| Resultant RMS | 0.608276 m/s² | 0.608276 m/s² |
-| Z-axis RMS after DC removal | 0.070711 m/s² | 0.070711 m/s² |
+| Laju sampling | 200 Hz | 200 Hz |
+| Frekuensi dominan | 25 Hz | 25 Hz |
+| RMS resultan | 0.608276 m/s² | 0.608276 m/s² |
+| RMS sumbu Z setelah penghilangan DC | 0.070711 m/s² | 0.070711 m/s² |
 
-See the [numerical test report](tests/results.txt) for all 19 checks. These tests validate computation, not sensor accuracy or fault detection performance.
+Lihat [laporan pengujian numerik](tests/results.txt) untuk seluruh 19 pemeriksaan. Pengujian ini memvalidasi komputasi, bukan akurasi sensor atau performa deteksi kerusakan.
 
-## Project Structure
+## Struktur Repositori
 
 ```text
 VibraCheck/
-├── .github/workflows/   # CI and APK distribution
-├── app/                 # Android application
+├── .github/workflows/   # CI dan distribusi APK
+├── app/                 # Aplikasi Android
 │   └── src/main/java/id/vibracheck/app/
 │       ├── MainActivity.java
 │       └── Signal.java
-├── docs/                # Algorithm and deployment documentation
-├── tests/               # Standalone DSP tests
+├── docs/                # Dokumentasi algoritma dan deployment
+├── tests/               # Pengujian DSP independen
 ├── build.gradle
 ├── settings.gradle
 └── README.md
 ```
 
-## Documentation
+## Dokumentasi
 
-| Document | Contents |
+| Dokumen | Isi |
 | :--- | :--- |
-| [Algorithm](docs/ALGORITHM.md) | Mathematical formulation, signal processing and quality control |
-| [Deployment](docs/DEPLOYMENT.md) | GitHub Actions, installation and troubleshooting |
-| [Test report](tests/results.txt) | Recorded numerical verification |
+| [Algoritma](docs/ALGORITHM.md) | Formulasi matematis, pengolahan sinyal, dan kendali kualitas |
+| [Deployment](docs/DEPLOYMENT.md) | GitHub Actions, instalasi, dan pemecahan masalah |
+| [Laporan pengujian](tests/results.txt) | Hasil verifikasi numerik |
 
-## Limitations & Roadmap
+## Keterbatasan dan Rencana Pengembangan
 
-Accuracy depends on sensor bandwidth, mounting and sampling quality. Mean removal assumes fixed orientation; interpolation does not eliminate aliasing. Classification detects RMS increases only, and dominant frequency is not necessarily rotational frequency. The application does not establish ISO compliance or identify specific faults.
+Akurasi bergantung pada bandwidth sensor, pemasangan, dan kualitas sampling. Pengurangan rata-rata mengasumsikan orientasi tetap; interpolasi tidak menghilangkan aliasing. Klasifikasi hanya mendeteksi peningkatan RMS, dan frekuensi dominan belum tentu merupakan frekuensi putaran. Aplikasi tidak menetapkan kepatuhan terhadap standar ISO maupun mengidentifikasi kerusakan spesifik.
 
-Planned validation:
+Rencana validasi:
 
-- [ ] Android build and installation verification
-- [ ] Frequency comparison against a tachometer or known vibration source
-- [ ] RMS comparison against a calibrated reference sensor
-- [ ] Repeatability and false-alarm evaluation
+- [ ] Verifikasi kompilasi dan instalasi Android
+- [ ] Perbandingan frekuensi dengan tachometer atau sumber getaran yang diketahui
+- [ ] Perbandingan RMS dengan sensor referensi terkalibrasi
+- [ ] Evaluasi keterulangan dan alarm palsu
 
-## References
-
+## Referensi
 
 1. Paramo-Balsa et al. (2022). *Measurement of the Speed of Induction Motors Based on Vibration with a Smartphone*. Applied Sciences, 12(7), 3371. [DOI](https://doi.org/10.3390/app12073371).
 2. Ginart et al. (2011). *Smart Phone Machinery Vibration Measurement*. IEEE Aerospace Conference. [DOI](https://doi.org/10.1109/AERO.2011.5747577).
@@ -193,18 +191,18 @@ Planned validation:
 4. NIST/SEMATECH. [Detection of Outliers](https://itl.nist.gov/div898/handbook/eda/section3/eda35h.htm).
 5. Android Developers. [Sensors overview](https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview).
 
-## Contributing
+## Kontribusi
 
-For reproducible bug reports, include the Android version, device model, steps to reproduce, and relevant logs. For algorithm changes, include the rationale and corresponding numerical tests.
+Untuk laporan bug yang dapat direproduksi, sertakan versi Android, model perangkat, langkah reproduksi, dan log terkait. Untuk perubahan algoritma, sertakan dasar perubahan dan pengujian numerik yang sesuai.
 
-## License
+## Lisensi
 
-No license is specified in the supplied project. The repository owner should select a license before permitting redistribution or reuse.
+Lisensi belum ditentukan pada proyek ini. Pemilik repositori perlu memilih lisensi sebelum mengizinkan distribusi ulang atau penggunaan kembali.
 
 ---
 
 <div align="center">
 
-**VibraCheck** · Electrical Engineering · Academic Project
+**VibraCheck** · Teknik Elektro · Proyek Akademik
 
 </div>
