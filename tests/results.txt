@@ -18,3 +18,18 @@ PASS baseline changed
 PASS baseline large change
 PASS baseline too low
 TOTAL 19 checks passed.
+PASS axis shares sum to 100%
+PASS X squared RMS contribution
+PASS Y squared RMS contribution
+PASS two distinct peaks found
+PASS first peak near 25 Hz
+PASS second peak near 50 Hz
+PASS peaks descending amplitude
+PASS peak list limit
+PASS score consistent with thresholds
+PASS percentage change
+PASS low baseline score unavailable
+PASS low baseline change unavailable
+PASS no peaks for stationary signal
+PASS zero axis shares for stationary signal
+TOTAL 14 insight checks passed.

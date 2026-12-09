@@ -111,3 +111,7 @@ Perbarui `versionCode` dan `versionName` di `app/build.gradle` sebelum commit ve
 - [Downloading workflow artifacts](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)
 - [Managing releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
 - [Android Gradle Plugin 8.7 release notes](https://developer.android.com/build/releases/agp-8-7-0-release-notes)
+
+## Pembaruan dari versi 1.0 ke 1.1
+
+Gunakan clone repositori yang sudah ada, salin isi paket baru ke root clone dan pertahankan `.git`. Commit dan push ke branch `main`. Workflow paket ini sudah memuat perbaikan `packages: platform-tools`. Setelah build sukses, uji APK di perangkat; buat tag `v1.1.0` untuk rilis otomatis atau unggah APK dari artifact secara manual menggunakan tag `preview-1.1.0`. Perhatikan tanda tangan debug dapat berbeda; ekspor data penting sebelum uninstall karena data lokal akan hilang.
